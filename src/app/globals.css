@@ -1,26 +1,205 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================================
+   FLASH Brand Design System — Retro / Vintage Theme
+   ============================================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* === Brand Colors === */
+  --color-red: #C41E1E;
+  --color-red-dark: #9A1515;
+  --color-red-light: #E04444;
+
+  --color-orange: #D4812A;
+  --color-orange-dark: #B06A1E;
+  --color-orange-light: #E8A85C;
+
+  --color-cream: #FDF6EC;
+  --color-cream-dark: #F5E6CE;
+  --color-cream-border: #E8DED0;
+
+  --color-graphite: #3A3A3A;
+  --color-graphite-light: #5C5C5C;
+
+  --color-ink: #1A1A1A;
+  --color-white: #FFFFFF;
+  --color-border: #D9CCBB;
+
+  --color-success: #2D7A3A;
+  --color-success-bg: #E8F5EA;
+  --color-error: #C41E1E;
+  --color-error-bg: #FEF2F2;
+  --color-warning: #D4812A;
+  --color-warning-bg: #FEF3E8;
+
+  /* === Semantic aliases === */
+  --color-primary: #C41E1E;
+  --color-primary-hover: #9A1515;
+  --color-secondary: #D4812A;
+  --color-secondary-hover: #B06A1E;
+  --color-bg-page: #FDF6EC;
+  --color-bg-card: #FFFFFF;
+  --color-bg-header: #3A3A3A;
+  --color-bg-footer: #1A1A1A;
+  --color-bg-accent: #F5E6CE;
+  --color-text-primary: #3A3A3A;
+  --color-text-secondary: #5C5C5C;
+  --color-text-inverse: #FDF6EC;
+  --color-text-heading: #1A1A1A;
+  --color-text-price: #C41E1E;
+  --color-text-link: #C41E1E;
+
+  /* === Typography === */
+  --font-heading: var(--font-heebo);
+  --font-body: var(--font-heebo);
+  --font-brand: var(--font-secular);
+
+  /* === Shadows (warm-toned) === */
+  --shadow-sm: 0 1px 3px rgba(58, 58, 58, 0.08);
+  --shadow-md: 0 4px 12px rgba(58, 58, 58, 0.10);
+  --shadow-lg: 0 8px 24px rgba(58, 58, 58, 0.12);
+  --shadow-card: 0 2px 8px rgba(180, 160, 130, 0.15);
+  --shadow-card-hover: 0 6px 20px rgba(180, 160, 130, 0.25);
+  --shadow-button: 0 2px 4px rgba(196, 30, 30, 0.25);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================
+   Base Styles
+   ============================================================ */
+
+html {
+  direction: rtl;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-graphite);
+  font-family: var(--font-heebo), 'Heebo', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   Retro Paper Texture
+   ============================================================ */
+
+.paper-texture {
+  position: relative;
+}
+
+.paper-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================================
+   Retro Decorative Elements
+   ============================================================ */
+
+.retro-divider {
+  border: none;
+  height: 2px;
+  background: linear-gradient(to left, transparent, var(--color-orange), var(--color-red), var(--color-orange), transparent);
+  margin: 2rem 0;
+}
+
+.stamp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transform: rotate(-2deg);
+  box-shadow: 2px 2px 0 currentColor;
+}
+
+/* ============================================================
+   Typography
+   ============================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heebo), 'Heebo', sans-serif;
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.brand-text {
+  font-family: var(--font-secular), 'Secular One', sans-serif;
+}
+
+/* ============================================================
+   Scrollbar (retro warm tone)
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-orange);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-orange-dark);
+}
+
+/* ============================================================
+   Focus ring
+   ============================================================ */
+
+*:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in { animation: fadeIn 0.3s ease forwards; }
+.animate-slide-in-right { animation: slideInRight 0.3s ease forwards; }
+.animate-slide-in-left { animation: slideInLeft 0.3s ease forwards; }
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-cream-dark) 25%,
+    var(--color-cream-border) 50%,
+    var(--color-cream-dark) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
 }

@@ -9,12 +9,31 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "next": "16.2.1",
+    "@hookform/resolvers": "^5.2.2",
+    "@prisma/client": "^7.6.0",
+    "@stripe/stripe-js": "^9.0.1",
+    "@supabase/ssr": "^0.10.0",
+    "clsx": "^2.1.1",
+    "embla-carousel-autoplay": "^8.6.0",
+    "embla-carousel-react": "^8.6.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.7.0",
+    "next": "^16.2.1",
+    "next-sitemap": "^4.2.3",
+    "prisma": "^7.6.0",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "react-hook-form": "^7.72.0",
+    "react-leaflet": "^5.0.0",
+    "stripe": "^21.0.1",
+    "tailwind-merge": "^3.5.0",
+    "zod": "^4.3.6",
+    "zustand": "^5.0.12"
   },
   "devDependencies": {
+    "@supabase/supabase-js": "^2.101.1",
     "@tailwindcss/postcss": "^4",
+    "@types/leaflet": "^1.9.21",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
