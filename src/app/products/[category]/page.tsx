@@ -14,7 +14,9 @@ type Props = { params: Promise<{ category: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
   const cat = CATEGORIES.find(c => c.slug === category);
-  return cat ? { title:cat.name } : { title:'קטגוריה לא נמצאה' };
+  return cat
+    ? { title: cat.name, description: `קנה ${cat.name} באיכות גבוהה במחירים משתלמים בפלאש ציוד משרדי.` }
+    : { title: 'קטגוריה לא נמצאה', description: 'הקטגוריה המבוקשת לא נמצאה.' };
 }
 
 export default async function CategoryPage({ params }: Props) {

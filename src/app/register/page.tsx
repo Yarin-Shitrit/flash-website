@@ -5,7 +5,10 @@ import { Footer } from '@/components/layout/Footer';
 import { Container } from '@/components/ui/Container';
 import { RegisterForm } from '@/components/account/RegisterForm';
 
-export const metadata: Metadata = { title:'הרשמה' };
+export const metadata: Metadata = {
+  title: 'הרשמה',
+  description: 'צור חשבון חדש בפלאש ציוד משרדי וקבל גישה להזמנות, היסטוריה ועוד.',
+};
 
 export default function RegisterPage() {
   return (

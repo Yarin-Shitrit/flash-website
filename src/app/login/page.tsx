@@ -5,7 +5,10 @@ import { Footer } from '@/components/layout/Footer';
 import { Container } from '@/components/ui/Container';
 import { LoginForm } from '@/components/account/LoginForm';
 
-export const metadata: Metadata = { title:'התחברות' };
+export const metadata: Metadata = {
+  title: 'התחברות',
+  description: 'התחבר לחשבון פלאש שלך ונהנה מחוויית קנייה מהירה ונוחה.',
+};
 
 export default function LoginPage() {
   return (

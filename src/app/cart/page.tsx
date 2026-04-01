@@ -5,7 +5,10 @@ import { Container } from '@/components/ui/Container';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { CartPageContent } from '@/components/cart/CartPageContent';
 
-export const metadata: Metadata = { title: 'עגלת קניות' };
+export const metadata: Metadata = {
+  title: 'עגלת קניות',
+  description: 'צפה בפריטים בעגלת הקניות שלך וסיים את הרכישה בפלאש ציוד משרדי.',
+};
 
 export default function CartPage() {
   return (
