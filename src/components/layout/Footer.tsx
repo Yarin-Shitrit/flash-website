@@ -11,7 +11,7 @@ export function Footer() {
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="flex flex-col gap-4">
-              <Logo width={140} height={58} className="brightness-0 invert" />
+              <Logo width={140} height={58} />
               <p className="text-sm text-white/70" style={{ fontFamily: 'var(--font-secular)' }}>{SITE_SLOGAN}</p>
               <p className="text-sm text-white/60 leading-relaxed">רשת פלאש מציעה ציוד משרדי איכותי לעסקים ולפרטיים ברחבי הארץ.</p>
             </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { heebo, secularOne } from '@/styles/fonts';
 import { CartDrawer } from '@/components/cart/CartDrawer';
+import { ToastProvider } from '@/components/shared/ToastProvider';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen flex flex-col bg-[var(--color-cream)]">
         {children}
         <CartDrawer />
+        <ToastProvider />
       </body>
     </html>
   );

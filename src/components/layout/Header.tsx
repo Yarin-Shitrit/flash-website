@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ShoppingCart, User, Menu, X, Search } from 'lucide-react';
 import { Logo } from '@/components/shared/Logo';
 import { Container } from '@/components/ui/Container';
@@ -10,7 +10,11 @@ import { cn } from '@/lib/utils/cn';
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const { totalItems, openCart } = useCartStore();
+
+  // Avoid SSR/hydration mismatch from Zustand persist
+  useEffect(() => { setMounted(true); }, []);
 
   return (
     <header className="sticky top-0 z-40 bg-[var(--color-bg-header)] text-[var(--color-cream)] shadow-lg">
@@ -21,8 +25,8 @@ export function Header() {
             <button onClick={openCart} aria-label="עגלת קניות"
               className="relative p-2 rounded-lg hover:bg-white/10 transition-colors">
               <ShoppingCart size={22} />
-              {totalItems > 0 && (
-                <span className="absolute -top-1 -left-1 bg-[var(--color-red)] text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+              {mounted && totalItems > 0 && (
+                <span className="absolute -top-1 -left-1 bg-[var(--color-red)] text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center animate-fade-in">
                   {totalItems > 9 ? '9+' : totalItems}
                 </span>
               )}
@@ -46,7 +50,7 @@ export function Header() {
           </nav>
 
           {/* Right: Logo */}
-          <Logo width={130} height={52} className="brightness-0 invert" />
+          <Logo width={130} height={52} />
 
           {/* Mobile hamburger */}
           <button className={cn('md:hidden p-2 rounded-lg hover:bg-white/10 transition-colors')}
