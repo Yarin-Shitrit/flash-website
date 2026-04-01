@@ -4,12 +4,13 @@ import Link from 'next/link';
 import { Trash2, Plus, Minus } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/shared/EmptyState';
-import { useCartStore } from '@/store/cart';
+import { useCartStore, selectTotalPrice } from '@/store/cart';
 import { formatPrice } from '@/lib/utils/format';
 import { SHIPPING_COST, FREE_SHIPPING_THRESHOLD } from '@/lib/utils/constants';
 
 export function CartPageContent() {
-  const { items, removeItem, updateQuantity, totalPrice, clearCart } = useCartStore();
+  const { items, removeItem, updateQuantity, clearCart } = useCartStore();
+  const totalPrice = useCartStore(selectTotalPrice);
   const shipping = totalPrice >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
   const total = totalPrice + shipping;
 

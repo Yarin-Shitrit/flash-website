@@ -38,9 +38,17 @@ export const useCartStore = create<CartStore>()(
       clearCart: () => set({ items: [] }),
       openCart: () => set({ isOpen: true }),
       closeCart: () => set({ isOpen: false }),
-      get totalItems() { return get().items.reduce((sum, i) => sum + i.quantity, 0); },
-      get totalPrice() { return get().items.reduce((sum, i) => sum + i.price * i.quantity, 0); },
+      // Plain functions instead of getters — Zustand tracks these correctly
+      totalItems: 0,
+      totalPrice: 0,
     }),
     { name: 'flash-cart', partialize: (state) => ({ items: state.items }) }
   )
 );
+
+// Reactive selectors — use these in components instead of store.totalItems
+export const selectTotalItems = (s: CartStore) =>
+  s.items.reduce((sum, i) => sum + i.quantity, 0);
+
+export const selectTotalPrice = (s: CartStore) =>
+  s.items.reduce((sum, i) => sum + i.price * i.quantity, 0);

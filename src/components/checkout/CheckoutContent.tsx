@@ -7,7 +7,7 @@ import { z } from 'zod';
 import Link from 'next/link';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
-import { useCartStore } from '@/store/cart';
+import { useCartStore, selectTotalPrice } from '@/store/cart';
 import { formatPrice } from '@/lib/utils/format';
 import { SHIPPING_COST, FREE_SHIPPING_THRESHOLD } from '@/lib/utils/constants';
 
@@ -25,7 +25,8 @@ type FormData = z.infer<typeof schema>;
 export function CheckoutContent() {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { items, totalPrice, clearCart } = useCartStore();
+  const { items, clearCart } = useCartStore();
+  const totalPrice = useCartStore(selectTotalPrice);
   const shipping = totalPrice >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
   const total = totalPrice + shipping;
 

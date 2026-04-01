@@ -3,12 +3,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { X, ShoppingCart, Trash2, Plus, Minus } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { useCartStore } from '@/store/cart';
+import { useCartStore, selectTotalPrice } from '@/store/cart';
 import { formatPrice } from '@/lib/utils/format';
 import { SHIPPING_COST, FREE_SHIPPING_THRESHOLD } from '@/lib/utils/constants';
 
 export function CartDrawer() {
-  const { items, isOpen, closeCart, removeItem, updateQuantity, totalPrice } = useCartStore();
+  const { items, isOpen, closeCart, removeItem, updateQuantity } = useCartStore();
+  const totalPrice = useCartStore(selectTotalPrice);
   const shipping = totalPrice >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
   const total = totalPrice + shipping;
 

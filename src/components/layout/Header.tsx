@@ -11,7 +11,10 @@ import { cn } from '@/lib/utils/cn';
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const { totalItems, openCart } = useCartStore();
+  // Select items directly so Zustand tracks reactivity (getters are not reactive)
+  const items = useCartStore((s) => s.items);
+  const openCart = useCartStore((s) => s.openCart);
+  const totalItems = items.reduce((sum, i) => sum + i.quantity, 0);
 
   // Avoid SSR/hydration mismatch from Zustand persist
   useEffect(() => { setMounted(true); }, []);
